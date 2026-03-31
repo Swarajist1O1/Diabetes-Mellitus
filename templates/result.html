@@ -264,8 +264,32 @@
                 <!-- Input Summary -->
                 
                 
-                <!-- Important Disclaimer -->
-               
+                <!-- Recommendations if diabetes risk > 50% -->
+                {% if prediction['probability_diabetes'] > 0.5 %}
+                <div class="mb-4" style="background: #fff8f0; border-radius: 15px; padding: 25px; border: 1px solid #ffd8a8;">
+                    <h4 class="mb-3"><i class="fas fa-clipboard-list" style="color: #ee5a24;"></i> Recommended Next Steps</h4>
+                    <div class="metric-item">
+                        <span class="metric-label"><i class="fas fa-user-md me-2" style="color: #0d9488;"></i> Consult a Doctor</span>
+                        <span class="text-muted" style="font-size: 14px;">Schedule a checkup and get a fasting blood glucose test</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label"><i class="fas fa-apple-alt me-2" style="color: #0d9488;"></i> Review Your Diet</span>
+                        <span class="text-muted" style="font-size: 14px;">Reduce sugar, refined carbs, and processed foods</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label"><i class="fas fa-walking me-2" style="color: #0d9488;"></i> Stay Active</span>
+                        <span class="text-muted" style="font-size: 14px;">Aim for at least 30 minutes of walking or exercise daily</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label"><i class="fas fa-weight me-2" style="color: #0d9488;"></i> Manage Weight</span>
+                        <span class="text-muted" style="font-size: 14px;">Even a small reduction in body weight can lower risk significantly</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label"><i class="fas fa-tint me-2" style="color: #0d9488;"></i> Stay Hydrated</span>
+                        <span class="text-muted" style="font-size: 14px;">Drink plenty of water and avoid sugary drinks</span>
+                    </div>
+                </div>
+                {% endif %}
                 
                 <!-- Action Buttons -->
                 <div class="btn-group-custom">

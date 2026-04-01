@@ -1,22 +1,8 @@
-#!/usr/bin/env python3
-"""
-Diabetes Prediction – Flask Web Application
-============================================
-
-Serves the prediction UI and REST API.
-Requires the model to be trained first:
-    python train_model.py
-
-Then start the server:
-    python app.py
-"""
-
 from flask import Flask, render_template, request, jsonify, flash, redirect, url_for
 import os
 import warnings
 warnings.filterwarnings('ignore')
 
-# Import everything ML-related from the training module
 from train_model import (
     load_saved_model,
     train_and_save,
@@ -152,5 +138,5 @@ if __name__ == '__main__':
         port       = int(os.environ.get('PORT', 5000))
         debug_mode = os.environ.get('DEBUG', 'False').lower() == 'true'
 
-        print(f"📱 Listening on  http://0.0.0.0:{port}")
+        print(f"Listening on  http://0.0.0.0:{port}")
         app.run(debug=debug_mode, host='0.0.0.0', port=port)

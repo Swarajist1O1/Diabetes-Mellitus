@@ -15,8 +15,8 @@ from sklearn.model_selection import train_test_split
 
 warnings.filterwarnings('ignore')
 
-MODEL_PATH  = 'diabetes_model.pkl'
-SCALER_PATH = 'diabetes_scaler.pkl'
+MODEL_PATH  = 'model/diabetes_model.pkl'
+SCALER_PATH = 'model/diabetes_scaler.pkl'
 
 RAW_COLUMNS = {
     'Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness',
@@ -55,7 +55,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_dataset() -> pd.DataFrame:
-    return pd.read_csv("diabetes.csv")
+    return pd.read_csv("dataset/diabetes.csv")
 
 def train_and_save() -> tuple[RandomForestClassifier, StandardScaler, list[str]]:
     """Train, evaluate, persist, and return (model, scaler, feature_names)."""
